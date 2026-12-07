@@ -9,5 +9,37 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-231524-C938-ReflectionComplexityEventualPeriodicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $x=(x_i)_{i\\ge 0}$ be a one-sided infinite word over a finite alphabet $A$. For $n\\ge 0$, let $\\mathrm{Fac}_x(n)$ consist of all length-$n$ contiguous factors occurring in $x$. For $u,v\\in\\mathrm{Fac}_x(n)$, set $u\\sim_r v$ if $v=u$ or $v=u^R$, where $u^R$ reverses the order of the letters of $u$. Define $r_x(n)=|\\mathrm{Fac}_x(n)/{\\sim_r}|$. Each class is counted if at least one of its orientations occurs, and the empty factor gives $r_x(0)=1$.\n\nProve or disprove that for every such $x$,\n$$\n\\bigl(\\exists n\\in\\mathbb{N}_0,\\ r_x(n)=r_x(n+2)\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\exists N\\in\\mathbb{N}_0,\\ \\exists p\\ge1,\\ \\forall i\\ge N,\\ x_{i+p}=x_i\\bigr).\n$$",
+          "title": "Allouche et al.’s Conjecture 27 on reflection complexity and eventual periodicity",
+          "value": "A single equality between reflection counts at lengths two apart would detect eventual periodicity using only finite factors counted up to reversal."
+        },
+        "zh": {
+          "statement": "设 $x=(x_i)_{i\\ge 0}$ 是有限字母表 $A$ 上的单侧无限词。对每个 $n\\ge0$，令 $\\mathrm{Fac}_x(n)$ 为 $x$ 中实际出现的所有长度为 $n$ 的连续因子。对 $u,v\\in\\mathrm{Fac}_x(n)$，当 $v=u$ 或 $v=u^R$ 时，记 $u\\sim_r v$，其中 $u^R$ 表示将 $u$ 的字母次序反转。定义反射复杂度 $r_x(n)=|\\mathrm{Fac}_x(n)/{\\sim_r}|$。只要等价类中的一种方向实际出现，该类就计数一次。空因子给出 $r_x(0)=1$。\n\n证明或否证对每个这样的 $x$ 都有\n$$\n\\bigl(\\exists n\\in\\mathbb{N}_0,\\ r_x(n)=r_x(n+2)\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\exists N\\in\\mathbb{N}_0,\\ \\exists p\\ge1,\\ \\forall i\\ge N,\\ x_{i+p}=x_i\\bigr).\n$$",
+          "title": "Allouche 等的猜想 27：反射复杂度与最终周期性",
+          "value": "将有限因子按反转等价计数后，只需某一对相差二的长度给出相同计数，就能判定无限词的最终周期性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Paul Allouche",
+          "John M. Campbell",
+          "Shuo Li",
+          "Jeffrey Shallit",
+          "Manon Stipulanti"
+        ],
+        "locator": "§3, Conjecture 27, p. 15. Definitions 1 and 3 and §2 fix the conventions.",
+        "path": "README.md",
+        "prior_credit": "Allouche, Campbell, Li, Shallit and Stipulanti posed the claim in June 2024 as Conjecture 24, renumbered 27 in v4. Their Theorem 39 proves the eventual-periodicity-to-equality direction, and Theorem 25 gives a partial converse. Lubomíra Dvořáková and Edita Pelantová prove the full characterization in Theorem 10 of arXiv:2511.12358v1, explicitly covering length zero.",
+        "revision": "435546b2fe6278a070c9fbf605bb904d732f36c9",
+        "sha256": "adb138de3e66715f4080578b5a60b1e3306817fdb1930a637db4223ceed7988a"
+      },
+      "state": "preparing",
+      "target_digest": "77861e92652f8067080de1f98c8fd5bfe2b14edd4dd4e1a1a48385deb3fa146b"
+    }
+  }
 }
