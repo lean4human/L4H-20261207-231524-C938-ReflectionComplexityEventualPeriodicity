@@ -34,9 +34,9 @@
         ],
         "locator": "§3, Conjecture 27, p. 15. Definitions 1 and 3 and §2 fix the conventions.",
         "path": "README.md",
-        "prior_credit": "Allouche, Campbell, Li, Shallit and Stipulanti posed the claim in June 2024 as Conjecture 24, renumbered 27 in v4. Their Theorem 39 proves the eventual-periodicity-to-equality direction, and Theorem 25 gives a partial converse. Lubomíra Dvořáková and Edita Pelantová prove the full characterization in Theorem 10 of arXiv:2511.12358v1, explicitly covering length zero.",
-        "revision": "435546b2fe6278a070c9fbf605bb904d732f36c9",
-        "sha256": "adb138de3e66715f4080578b5a60b1e3306817fdb1930a637db4223ceed7988a"
+        "prior_credit": "Jean-Paul Allouche, John M. Campbell, Jeffrey Shallit and Manon Stipulanti posed the claim in June 2024 as Conjecture 24 of arXiv:2406.09302v1. Shuo Li joins the byline in v3, where the claim is Conjecture 25. The five-author v4 renumbers it as Conjecture 27. Theorem 39 of v4 proves that eventual periodicity implies eventual equality across each parity, and Theorem 25 gives a partial converse. Lubomíra Dvořáková and Edita Pelantová prove the full characterization in Theorem 10 of arXiv:2511.12358v1, explicitly covering length zero.",
+        "revision": "028726431491f77d9945989d7240a3a4a5afe3d3",
+        "sha256": "252b8c36ab28afa3d6d6846ee2e5be0e81860e9e14552c328696e76f7f57fab8"
       },
       "state": "preparing",
       "target_digest": "77861e92652f8067080de1f98c8fd5bfe2b14edd4dd4e1a1a48385deb3fa146b"
