@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $x=(x_i)_{i\\ge 0}$ be a one-sided infinite word over a finite alphabet $A$.",
+      "id": "alphabet",
+      "lean_fragment": "  ∀ (A : Type) [Fintype A] (x : ℕ → A),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 0$, let $\\mathrm{Fac}_x(n)$ consist of all length-$n$ contiguous factors occurring in $x$.",
+      "id": "factors",
+      "lean_fragment": "def ReflectionComplexity.factor {A : Type*} (x : ℕ → A) (n i : ℕ) : Fin n → A :=\n  fun k => x (i + k)\n\n/-- The distinct length-`n` factors that occur in the word. -/\nnoncomputable def ReflectionComplexity.factors {A : Type*} [Fintype A] (x : ℕ → A) (n : ℕ) :\n    Finset (Fin n → A) := by\n  classical\n  exact Finset.univ.filter fun w => ∃ i, w = ReflectionComplexity.factor x n i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u,v\\in\\mathrm{Fac}_x(n)$, set $u\\sim_r v$ if $v=u$ or $v=u^R$, where $u^R$ reverses the order of the letters of $u$.",
+      "id": "reversal",
+      "lean_fragment": "def ReflectionComplexity.reflectivelyEquivalent {A : Type*} {n : ℕ} (u v : Fin n → A) : Prop :=\n  v = u ∨ v = u ∘ Fin.rev",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $r_x(n)=|\\mathrm{Fac}_x(n)/{\\sim_r}|$.",
+      "id": "count",
+      "lean_fragment": "noncomputable def ReflectionComplexity.reflectionComplexity {A : Type*} [Fintype A] (x : ℕ → A) (n : ℕ) : ℕ :=\n  Nat.card (Quot (fun u v : ↥(ReflectionComplexity.factors x n) => ReflectionComplexity.reflectivelyEquivalent u.val v.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(\\exists N\\in\\mathbb{N}_0,\\ \\exists p\\ge1,\\ \\forall i\\ge N,\\ x_{i+p}=x_i\\bigr).",
+      "id": "period",
+      "lean_fragment": "def ReflectionComplexity.EventuallyPeriodicWord {A : Type*} (x : ℕ → A) : Prop :=\n  ∃ N p : ℕ, 0 < p ∧ ∀ i : ℕ, N ≤ i → x (i + p) = x i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl(\\exists n\\in\\mathbb{N}_0,\\ r_x(n)=r_x(n+2)\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\exists N\\in\\mathbb{N}_0,\\ \\exists p\\ge1,\\ \\forall i\\ge N,\\ x_{i+p}=x_i\\bigr).\n$$",
+      "id": "claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (A : Type) [Fintype A] (x : ℕ → A),\n    (∃ n : ℕ,\n      ReflectionComplexity.reflectionComplexity x n =\n        ReflectionComplexity.reflectionComplexity x (n + 2)) ↔\n      ReflectionComplexity.EventuallyPeriodicWord x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-028726431491f77d9945989d7240a3a4a5afe3d3",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether equality of two reflection counts at lengths two apart, at any natural length, characterizes eventual periodicity.",
+      "credit": "Allouche, Campbell, Shallit and Stipulanti posed v1 Conjecture 24 in 2024. Li joined in v3, where it is Conjecture 25. The five-author v4 labels it Conjecture 27. Its Theorem 39 gives the periodic-to-equality direction and Theorem 25 gives a partial converse under palindrome and length hypotheses. Dvořáková and Pelantová, arXiv:2511.12358v1, §4 Theorem 10, prove the full equivalence using the prior periodic direction and proving the converse including n = 0. The portal Lean proof is a local formalization of the literature argument.",
+      "motivation": "Reflection complexity measures how many contiguous factors remain distinct when reversing a word is allowed.",
+      "statement": "Let $x=(x_i)_{i\\ge 0}$ be a one-sided infinite word over a finite alphabet $A$. For $n\\ge 0$, let $\\mathrm{Fac}_x(n)$ consist of all length-$n$ contiguous factors occurring in $x$. For $u,v\\in\\mathrm{Fac}_x(n)$, set $u\\sim_r v$ if $v=u$ or $v=u^R$, where $u^R$ reverses the order of the letters of $u$. Define $r_x(n)=|\\mathrm{Fac}_x(n)/{\\sim_r}|$. Each class is counted if at least one of its orientations occurs, and the empty factor gives $r_x(0)=1$.\n\nProve or disprove that for every such $x$,\n$$\n\\bigl(\\exists n\\in\\mathbb{N}_0,\\ r_x(n)=r_x(n+2)\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\exists N\\in\\mathbb{N}_0,\\ \\exists p\\ge1,\\ \\forall i\\ge N,\\ x_{i+p}=x_i\\bigr).\n$$",
+      "title": "Allouche et al.’s Conjecture 27 on reflection complexity and eventual periodicity"
+    },
+    "zh": {
+      "contribution": "题目询问是否只需在某一非负长度和长二的长度处得到相同的反射计数，就能刻画最终周期性。",
+      "credit": "Allouche、Campbell、Shallit 和 Stipulanti 在 2024 年初版提出猜想 24。Li 加入第三版署名，同一命题编号为 25，第四版改为 27。第四版定理 39 给出最终周期到等式的方向，定理 25 给出有附加条件的逆向。Dvořáková 和 Pelantová 在定理 10 完成证明，其中明确处理长度零。本站 Lean 解答形式化了文献中的论证。",
+      "motivation": "反射复杂度把互为反转的连续因子归为同一类，衡量无限词中可区分的因子数。",
+      "statement": "设 $x=(x_i)_{i\\ge 0}$ 是有限字母表 $A$ 上的单侧无限词。对每个 $n\\ge0$，令 $\\mathrm{Fac}_x(n)$ 为 $x$ 中实际出现的所有长度为 $n$ 的连续因子。对 $u,v\\in\\mathrm{Fac}_x(n)$，当 $v=u$ 或 $v=u^R$ 时，记 $u\\sim_r v$，其中 $u^R$ 表示将 $u$ 的字母次序反转。定义反射复杂度 $r_x(n)=|\\mathrm{Fac}_x(n)/{\\sim_r}|$。只要等价类中的一种方向实际出现，该类就计数一次。空因子给出 $r_x(0)=1$。\n\n证明或否证对每个这样的 $x$ 都有\n$$\n\\bigl(\\exists n\\in\\mathbb{N}_0,\\ r_x(n)=r_x(n+2)\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\exists N\\in\\mathbb{N}_0,\\ \\exists p\\ge1,\\ \\forall i\\ge N,\\ x_{i+p}=x_i\\bigr).\n$$",
+      "title": "Allouche 等的猜想 27：反射复杂度与最终周期性"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-231524-C938-ReflectionComplexityEventualPeriodicity",
+  "review_scope": {
+    "boundary_cases": "n=0 has the unique empty factor. N=0 permits pure periodicity, p=1 permits constant tails, and the empty alphabet has no infinite sequence.",
+    "correspondence": {
+      "conclusion": "An equality across a gap of two occurs at some length exactly when the word is eventually periodic.",
+      "correspondence": "The Lean card of the quotient of occurring Fin n words gives rₓ(n). The prefix followed by repetitions of a nonempty block corresponds exactly to an index N and positive p with constant displacement p on the tail.",
+      "definitions": "Definitions 1 and 3 specify reflection equivalence and its count among occurring factors. Sections 1 and 2 specify the finite alphabet, contiguous factors and the repeating tail.",
+      "hypotheses": "Arbitrary one-sided infinite word over a finite alphabet. Natural lengths include zero. No further restriction on the word is imposed.",
+      "reviewer": "site-review-7dAgnhqQ77VLMSjO7mtKj2UTmJBp_44-Cg4CEFI5p5w",
+      "scope": "The entire two-way conjecture, first numbered 24 in v1 and numbered 25 in v3. Theorem 10 of arXiv:2511.12358v1 is the later written solution.",
+      "source_statement": "arXiv:2406.09302v4 §3, Conjecture 27, p. 15. “Let x be a sequence. Then rₓ(n) = rₓ(n + 2) for some n if and only if x is eventually periodic.”"
+    },
+    "dependencies": "The frozen Lean file imports Mathlib. Allouche et al. Definitions 1 and 3 and §§1–2 fix the conventions. The source discussion cites Theorems 25 and 39 and later Theorem 10 for the mathematical history.",
+    "domains": "Fintype A for alphabets, ℕ → A for one-sided sequences, Fin n → A for words of length n, and ℕ for start, period and witness length.",
+    "nonvacuity": "Take a singleton alphabet and its constant word, for which every length has one reflection class and N=0, p=1 witnesses periodicity.",
+    "preparer": "site-publication-028726431491f77d9945989d7240a3a4a5afe3d3",
+    "reviewer": "site-review-7dAgnhqQ77VLMSjO7mtKj2UTmJBp_44-Cg4CEFI5p5w",
+    "source_sha256": "252b8c36ab28afa3d6d6846ee2e5be0e81860e9e14552c328696e76f7f57fab8",
+    "target_digest": "77861e92652f8067080de1f98c8fd5bfe2b14edd4dd4e1a1a48385deb3fa146b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Paul Allouche",
+      "John M. Campbell",
+      "Shuo Li",
+      "Jeffrey Shallit",
+      "Manon Stipulanti"
+    ],
+    "locator": "§3, Conjecture 27, p. 15. Definitions 1 and 3 and §2 fix the conventions.",
+    "path": "README.md",
+    "prior_credit": "Jean-Paul Allouche, John M. Campbell, Jeffrey Shallit and Manon Stipulanti posed the claim in June 2024 as Conjecture 24 of arXiv:2406.09302v1. Shuo Li joins the byline in v3, where the claim is Conjecture 25. The five-author v4 renumbers it as Conjecture 27. Theorem 39 of v4 proves that eventual periodicity implies eventual equality across each parity, and Theorem 25 gives a partial converse. Lubomíra Dvořáková and Edita Pelantová prove the full characterization in Theorem 10 of arXiv:2511.12358v1, explicitly covering length zero.",
+    "revision": "028726431491f77d9945989d7240a3a4a5afe3d3",
+    "sha256": "252b8c36ab28afa3d6d6846ee2e5be0e81860e9e14552c328696e76f7f57fab8"
+  },
+  "source_digest": "252b8c36ab28afa3d6d6846ee2e5be0e81860e9e14552c328696e76f7f57fab8",
+  "sources": {
+    "README.md": {
+      "sha256": "252b8c36ab28afa3d6d6846ee2e5be0e81860e9e14552c328696e76f7f57fab8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The length-`n` factor beginning at index `i` of a one-sided infinite word. -/\ndef ReflectionComplexity.factor {A : Type*} (x : ℕ → A) (n i : ℕ) : Fin n → A :=\n  fun k => x (i + k)\n\n/-- The distinct length-`n` factors that occur in the word. -/\nnoncomputable def ReflectionComplexity.factors {A : Type*} [Fintype A] (x : ℕ → A) (n : ℕ) :\n    Finset (Fin n → A) := by\n  classical\n  exact Finset.univ.filter fun w => ∃ i, w = ReflectionComplexity.factor x n i\n\n/-- Reflection equivalence of finite words of a given length. -/\ndef ReflectionComplexity.reflectivelyEquivalent {A : Type*} {n : ℕ} (u v : Fin n → A) : Prop :=\n  v = u ∨ v = u ∘ Fin.rev\n\n/-- Count reflection classes among the occurring factors. -/\nnoncomputable def ReflectionComplexity.reflectionComplexity {A : Type*} [Fintype A] (x : ℕ → A) (n : ℕ) : ℕ :=\n  Nat.card (Quot (fun u v : ↥(ReflectionComplexity.factors x n) => ReflectionComplexity.reflectivelyEquivalent u.val v.val))\n\n/-- The word repeats with a positive period from a finite starting position onward. -/\ndef ReflectionComplexity.EventuallyPeriodicWord {A : Type*} (x : ℕ → A) : Prop :=\n  ∃ N p : ℕ, 0 < p ∧ ∀ i : ℕ, N ≤ i → x (i + p) = x i\n\n/-- Allouche et al., Conjecture 27 (arXiv:2406.09302v4), including length zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [Fintype A] (x : ℕ → A),\n    (∃ n : ℕ,\n      ReflectionComplexity.reflectionComplexity x n =\n        ReflectionComplexity.reflectionComplexity x (n + 2)) ↔\n      ReflectionComplexity.EventuallyPeriodicWord x\n",
+    "state": "preparing",
+    "target_digest": "77861e92652f8067080de1f98c8fd5bfe2b14edd4dd4e1a1a48385deb3fa146b"
+  },
+  "target_id": "proposition"
+}

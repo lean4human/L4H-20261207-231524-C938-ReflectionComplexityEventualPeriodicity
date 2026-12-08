@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty alphabet has no infinite word; the change from one-based to zero-based indexing shifts every occurrence equally.",
+      "clause": "alphabet",
+      "conclusion": "The rest of the proposition applies to every such sequence.",
+      "definitions": "Finite alphabets are represented by types carrying Fintype. Every finite set of letters admits such a representation, and relabeling preserves factors, reversal and periodicity.",
+      "dependencies": "Frozen Target.lean uses Mathlib for finite words, reversal and quotient cardinality. The cited papers provide the mathematical definitions and source history.",
+      "hypotheses": "The alphabet is finite and the word is one-sided and infinite.",
+      "nonvacuity": "A singleton alphabet with its constant word is an admissible instance.",
+      "quantifiers": "Universal over A and x; the natural index starts at zero.",
+      "scope_and_credit": "Allouche, Campbell, Li, Shallit and Stipulanti, arXiv:2406.09302v4, §§1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the empty function occurs; i = 0 is one witness.",
+      "clause": "factors",
+      "conclusion": "The resulting collection contains every occurring factor exactly once.",
+      "definitions": "Fin n indexes offsets 0 through n−1. Filtering Finset.univ by existence of an occurrence obtains exactly the distinct contiguous factors of length n.",
+      "dependencies": "Frozen Target.lean uses Mathlib for finite words, reversal and quotient cardinality. The cited papers provide the mathematical definitions and source history.",
+      "hypotheses": "Factors are looked up in the given word at any occurrence.",
+      "nonvacuity": "Every n has at least the factor beginning at 0.",
+      "quantifiers": "For each natural n, the start index ranges over every natural i.",
+      "scope_and_credit": "arXiv:2406.09302v4, §2, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A palindrome is related to itself, including the empty word.",
+      "clause": "reversal",
+      "conclusion": "The relation identifies a word with its reverse when that reverse occurs.",
+      "definitions": "Fin.rev sends offset j to n−1−j. The disjunction is equality or reversal, which is an equivalence relation because reversal is an involution.",
+      "dependencies": "Frozen Target.lean uses Mathlib for finite words, reversal and quotient cardinality. The cited papers provide the mathematical definitions and source history.",
+      "hypotheses": "The count subsequently restricts both words to occurring factors.",
+      "nonvacuity": "Identity witnesses the relation for every occurring factor.",
+      "quantifiers": "Both words have the same length n.",
+      "scope_and_credit": "arXiv:2406.09302v4, Definition 1, pp. 2–3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique empty factor gives one class, so r_x(0)=1.",
+      "clause": "count",
+      "conclusion": "The quotient cardinal is the reflection complexity r_x(n).",
+      "definitions": "Nat.card counts the finite quotient on the subtype of occurring factors. It counts one class when either orientation occurs and never counts a class with neither orientation present.",
+      "dependencies": "Frozen Target.lean uses Mathlib for finite words, reversal and quotient cardinality. The cited papers provide the mathematical definitions and source history.",
+      "hypotheses": "The finite domain consists of the occurring length-n factors.",
+      "nonvacuity": "There is a class for the factor at i=0 at every length.",
+      "quantifiers": "The count is defined for every x and n.",
+      "scope_and_credit": "arXiv:2406.09302v4, Definition 3, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 permits a periodic word from its first letter, and p=1 permits a tail made of a single repeated letter.",
+      "clause": "period",
+      "conclusion": "Every tail index i satisfies x(i+p)=x(i).",
+      "definitions": "N and p encode the lengths of the prefix and repeating block in the paper’s definition x = uv^ω. Positivity makes v nonempty. Conversely the equations force repetition of the length-p block at N.",
+      "dependencies": "Frozen Target.lean uses Mathlib for finite words, reversal and quotient cardinality. The cited papers provide the mathematical definitions and source history.",
+      "hypotheses": "The period p is positive. The prefix may be empty.",
+      "nonvacuity": "Constant words have witnesses N=0 and p=1.",
+      "quantifiers": "There exist a tail start N and a period p, followed by every index i at or beyond N.",
+      "scope_and_credit": "arXiv:2406.09302v4, §2, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The written proof explicitly handles n=0. The Lean definitions and quantifier include it.",
+      "clause": "claim",
+      "conclusion": "The statement is the full equivalence between r_x(n)=r_x(n+2) for some n and eventual periodicity.",
+      "definitions": "The two natural lengths are n and n + 2. The right side is eventual periodicity with a positive period.",
+      "dependencies": "Frozen Target.lean uses Mathlib for finite words, reversal and quotient cardinality. The cited papers provide the mathematical definitions and source history.",
+      "hypotheses": "The word uses a finite alphabet. The witness can be zero.",
+      "nonvacuity": "A constant word has all reflection counts equal to one, including at length zero.",
+      "quantifiers": "Each word has its own existential natural witness length n.",
+      "scope_and_credit": "Allouche, Campbell, Shallit and Stipulanti posed v1 Conjecture 24 in 2024. Li joined in v3, where it is Conjecture 25. The five-author v4 labels it Conjecture 27. Its Theorem 39 gives the periodic-to-equality direction and Theorem 25 gives a partial converse under palindrome and length hypotheses. Dvořáková and Pelantová, arXiv:2511.12358v1, §4 Theorem 10, prove the full equivalence using the prior periodic direction and proving the converse including n = 0.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a87f030714177585ed1b46f77b8cca8b5a0e48e79f15dfb84b5554faee1c6b2a",
+  "repository": "lean4human/L4H-20261207-231524-C938-ReflectionComplexityEventualPeriodicity",
+  "reviewer_operation": "site-review-7dAgnhqQ77VLMSjO7mtKj2UTmJBp_44-Cg4CEFI5p5w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both manuscript languages include the finite alphabet, arbitrary one-sided word, occurring contiguous factors, equality or reversal, quotient count including the empty factor, the existential witness n with step two, and the positive tail period. The six clause anchors cover all of these and the entire equivalence. The revision binds the exact frozen manuscript and unchanged Lean target. The v1 byline, v3 byline, v4 statement and later written proof were checked from the fixed arXiv versions.",
+  "source_digest": "252b8c36ab28afa3d6d6846ee2e5be0e81860e9e14552c328696e76f7f57fab8",
+  "target_id": "proposition"
+}
